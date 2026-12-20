@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { CreateSessionRequest, Item } from '../../src/index.js';
 
-const FIXTURES_DIR = new URL('../../../../contract/fixtures/', import.meta.url);
+const FIXTURES_DIR = new URL('../fixtures/', import.meta.url);
 
 export function fixture<T = unknown>(name: string): T {
   return JSON.parse(readFileSync(new URL(name, FIXTURES_DIR), 'utf8')) as T;
